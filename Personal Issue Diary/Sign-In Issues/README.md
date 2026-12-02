@@ -12,7 +12,8 @@ Writing this to reminder to create theory and dignostics steps:
 I remotely connect Desktop-1 (Have to enable inbound firewall rules : Remote Log Management) to view Windows > Security.
 The ID im looking for is : ID 4625. That should give me a clue where the problem start.
 
-![](Personal Issue Diary\Sign-In Issues\Preview.jpg)
+<picture>
+
 
 ## Haphazard "fix"
 I attempted to "fix" the problem by editing the *default domain controller Policy* by *allow local access* for RAVENIT/PERSONNEL group only.

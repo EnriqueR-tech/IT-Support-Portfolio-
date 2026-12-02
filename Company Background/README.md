@@ -20,14 +20,14 @@ A typical small business might consist below this table are:
 >I wanted to simulate of moving users to another OU, change GPO, and "fix" issues users might encounter
 --- 
 <picture>
- <img alt="Hieriarchy structure"  src="image.png">
+ <img alt="Hieriarchy structure"  src="/images/image.png">
 </picture>
 
 ## DNS 
 The DNS will be static IP address. Otherwise, the DHCP will be turned on by default. Causing VM Computers having invalid IP addressing issues with no way to update DNS IP changes from DHCP.
 
 <picture>
- <img alt="DNS Info"  src="VirtualBox_LabNet_12_11_2026_19_42_48.png">
+ <img alt="DNS Info"  src="images/VirtualBox_LabNet_12_11_2026_19_42_48.png">
 </picture>
 
 ## Folder Shares / Mapped Drives
@@ -35,5 +35,5 @@ Each Department will have their own folders with permissions they can read, writ
 Admins and IT Support can access every folder for diagnosing, moving users, or offboarding users off folder access.
 
 <picture>
- <img alt="DNS Info"  src="VirtualBox_LabNet_12_11_2026_19_43_16.png">
+ <img alt="DNS Info"  src="images/VirtualBox_LabNet_12_11_2026_19_43_16.png">
 </picture>
