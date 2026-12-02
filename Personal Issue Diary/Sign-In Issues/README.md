@@ -1,29 +1,39 @@
-# Problem: "The sign-in method you are trying to use isn't allowed"
-I encountered this problem when I haven't start my Home-lab in weeks.
-This occured when every users in the department (Under Default Domain Controller and Defaul Domain Policy Inherited) are all affected.
-Except Helpdesk and Admin accounts that have elevated accounts.
-
-Writing this to reminder to create theory and dignostics steps:
-1. Check the GPO
-2. Check Active Directory users and computers
-3. Check Event Viewer
-
-## Diganoises  
-I remotely connect Desktop-1 (Have to enable inbound firewall rules : Remote Log Management) to view Windows > Security.
-The ID im looking for is : ID 4625. That should give me a clue where the problem start.
+# Troubleshooting: Standard Users blocked from Workstations (RavenIT Homelab)
+## Summary
+Standard users in groups: HR, IT, Manager, and Personnel. Cannot log-in to DESKTOP-1 or DESKTOP-2 with an error message: "The sign-in method you are trying to use isn't allowed.
+The Administrator accounts still worked remotely for Desktop 1 and 2.
+The Root cause was a **Default Domain Controllers** Policy linked to Company Site OU. Removing this link fixed the issue on both desktop.s
 
 <picture>
+    <img src="images/Failure1.PNG">
+</picture>
+
+## Diagnosis
+1. Check Event Viewer: I connect Desktop-1 in Event Viewer to find clues on why standard users cant log in.
+I review Event ID 4625, login denied, in the secuirty log. 
+<picture>
+    <img src="images/Failure2.PNG">
+</picture>
+
+2. Checked **Local Security Policy** on *Remote Assitance* to find out the cause and why standard users cannot log in.
+I discovered only Administrators and Domain Controllers can log in, but not *Domain users* 
+<picture>
+    <img src="images/Failure2.PNG">
+</picture>
 
 
-## Haphazard "fix"
-I attempted to "fix" the problem by editing the *default domain controller Policy* by *allow local access* for RAVENIT/PERSONNEL group only.
-The user, Sam, can log in on Desktop-1. But that raises a security issue which didnt solve itself. I removed the group, but it gives me clues what *allow local access* do.
+## What Causes this error
+* I might've accidentally linked the GPO on *Company Site*, while I toyed around
+Group Policy Sub-OU's.
+* Made the first change by instinct- I broke every standard diagnosising knowledge by fixing first before confirming the cause.
+
+## The fix
+* Unlinked the **Default Domain Controller** Policy from Company Site OU. Other GPO's were kept.
+Users can now log in their workstations
 
 
 
-## The Real Fix
-Turns out I applied a Default Domain Controller GPO on the Company Site (for standard users only) which raises security concerns for non-admin accounts.
-I unlinked the wrong GPO, then log back to Desktop-1 as Standard User. The issue was resolved with no sign-in problems
-Now the *Default Domain Policy* is applied correctly.
 
-
+<picture>
+    <img src="images/Preview.jpg">
+</picture>

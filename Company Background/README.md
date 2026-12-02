@@ -20,7 +20,7 @@ A typical small business might consist below this table are:
 >I wanted to simulate of moving users to another OU, change GPO, and "fix" issues users might encounter
 --- 
 <picture>
- <img alt="Hieriarchy structure"  src="/images/image.png">
+ <img alt="Hieriarchy structure"  src="images/image.png">
 </picture>
 
 ## DNS 
