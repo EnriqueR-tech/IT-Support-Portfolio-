@@ -1,4 +1,4 @@
-## Problem: The sign-in method you are trying to use isn't allowed
+# Problem: "The sign-in method you are trying to use isn't allowed"
 I encountered this problem when I haven't start my Home-lab in weeks.
 This occured when every users in the department (Under Default Domain Controller and Defaul Domain Policy Inherited) are all affected.
 Except Helpdesk and Admin accounts that have elevated accounts.
@@ -14,10 +14,15 @@ The ID im looking for is : ID 4625. That should give me a clue where the problem
 
 
 
-## Haphazard alert
+## Haphazard "fix"
 I attempted to "fix" the problem by editing the *default domain controller Policy* by *allow local access* for RAVENIT/PERSONNEL group only.
 The user, Sam, can log in on Desktop-1. But that raises a security issue which didnt solve itself. I removed the group, but it gives me clues what *allow local access* do.
 
-## Moving Computers to their Default "Computers" OU
-I moved Desktop-1 to the Default *Computers* OU when it is first created. I previously encountered when I moved the OU to **Company Site** > **Company Computers** in the beginning. But I switched back to
-*computers* then *company computers* again, and it worked fine, until now. 
+
+
+## The Real Fix
+Turns out I applied a Default Domain Controller GPO on the Company Site (for standard users only) which raises security concerns for non-admin accounts.
+I unlinked the wrong GPO, then log back to Desktop-1 as Standard User. The issue was resolved with no sign-in problems
+Now the *Default Domain Policy* is applied correctly.
+
+<picture> 
