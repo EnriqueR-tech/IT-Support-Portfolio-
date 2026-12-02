@@ -8,11 +8,11 @@ Writing this to reminder to create theory and dignostics steps:
 2. Check Active Directory users and computers
 3. Check Event Viewer
 
-
-3. I remotely connect Desktop-1 (Have to enable inbound firewall rules : Remote Log Management) to view Windows > Security.
+## Diganoises  
+I remotely connect Desktop-1 (Have to enable inbound firewall rules : Remote Log Management) to view Windows > Security.
 The ID im looking for is : ID 4625. That should give me a clue where the problem start.
 
-
+![](Personal Issue Diary\Sign-In Issues\Preview.jpg)
 
 ## Haphazard "fix"
 I attempted to "fix" the problem by editing the *default domain controller Policy* by *allow local access* for RAVENIT/PERSONNEL group only.
@@ -25,4 +25,4 @@ Turns out I applied a Default Domain Controller GPO on the Company Site (for sta
 I unlinked the wrong GPO, then log back to Desktop-1 as Standard User. The issue was resolved with no sign-in problems
 Now the *Default Domain Policy* is applied correctly.
 
-<picture> 
+
